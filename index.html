@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Talking Tom HTML</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+
+    <div id="app-container">
+        <header>
+            <h1>Talking Tom</h1>
+            <div id="status-indicator" class="hidden">Initializing...</div>
+        </header>
+
+        <main id="character-stage">
+            <img id="character-img" src="tom_idle.png" alt="Tom">
+            <canvas id="visualizer-canvas"></canvas>
+        </main>
+
+        <div id="controls">
+            <button id="start-btn" class="btn-start">
+                <span>Microphone Access</span>
+            </button>
+
+            <div id="action-bar" class="hidden">
+                <button id="btn-eat" class="action-btn">🍔 Eat</button>
+                <button id="btn-sleep" class="action-btn">💤 Sleep</button>
+                <button id="btn-kick" class="action-btn">💥 Kick</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Module -->
+    <script type="module" src="src/main.js"></script>
+
+    <!-- PWA Service Worker (Optional for caching assets) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            // navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+
+</html>
